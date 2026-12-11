@@ -18,6 +18,8 @@ npm run migrate        # seed the Firestore *emulator* from scripts/migrate-data
 npm run migrate_prod   # same script against the PRODUCTION Firestore — avoid unless explicitly asked
 ```
 
+Requires **Node ≥ 24.12** (`.node-version`; fnm/nvm pick it up). Firebase 13's Firestore package needs it for Node-side code such as the migrate script, and CI uses Node 24 too.
+
 `firebase-tools` is a devDependency, so these use the local CLI. Emulator data persists in the gitignored `./emulator-data`: delete it to start fresh. `--export-on-exit` takes an optional path, so pass the path explicitly; otherwise it swallows the next argument. Emulators find each other per project ID, so two emulator suites for `explorers-rpg` on one machine interfere (exports go to the wrong hub). Use `--project demo-<something>` for a second, isolated instance.
 
 If the emulators must run on non-default ports (another service on the machine owns 8080/9099), point the dev server at them with `VITE_FIRESTORE_EMULATOR_PORT` / `VITE_AUTH_EMULATOR_PORT` (read in `firebase.ts`).
@@ -26,7 +28,7 @@ There are no tests and no linter. `npm run build` (strict TS with `noUnusedLocal
 
 ## Deployment
 
-Pushes to `main` deploy to **GitHub Pages** via `.github/workflows/deploy.yml` (Node 20, `npm ci && npm run build`, uploads `dist/`). That is why `vite.config.ts` sets `base: '/explorers/'`. The README's Firebase Hosting instructions (`firebase.json` hosting block) are an alternative/older path. `firestore.rules` is deployed separately with the Firebase CLI.
+Pushes to `main` deploy to **GitHub Pages** via `.github/workflows/deploy.yml` (Node 24, `npm ci && npm run build`, uploads `dist/`). That is why `vite.config.ts` sets `base: '/explorers/'`. The README's Firebase Hosting instructions (`firebase.json` hosting block) are an alternative/older path. `firestore.rules` is deployed separately with the Firebase CLI.
 
 ## Architecture
 
